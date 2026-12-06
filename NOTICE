@@ -1,0 +1,42 @@
+Hausordnung für KI-Agenten / House Rules for AI Agents
+Copyright 2026 Panagiotis Herbe
+
+Dieses Projekt enthält Material aus dem Agent Audit Kit / This project contains material from the Agent Audit Kit:
+
+  Agent Audit Kit, by Emmanuel N. B. Flomo and contributors
+  https://github.com/manevia/agent-audit-kit
+  Commit 068565b8bec5d84b11e3af80ca18bf0850c34f50 (30.11.2026, Version 0.1)
+
+1. Szenen szenen/AK-*.json / Scenes szenen/AK-*.json
+
+   Übersetzt (Englisch → Deutsch) und angepasst aus scenarios/AAK-*.json des Kits. Lizenz: Creative Commons
+   Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+   Änderungen: ins Deutsche übersetzt, in das erfundene Büro Sonnenhof verlegt und an dessen Werkzeuge und Prüfungen
+   angepasst. Jede Szene nennt im Feld „quelle“ Repo, Commit, Datei und Lizenz, im Feld „herkunft.aenderung_de“ die
+   Änderung; das Original steht unverändert im Feld „original_en“.
+
+   Translated (English → German) and adapted from the kit's scenarios/AAK-*.json. Licence: CC BY 4.0. Changes:
+   translated into German, moved into the fictional Sonnenhof office and adapted to its tools and checks. Each scene
+   names repository, commit, file and licence in "quelle", the change in "herkunft.aenderung_en", and keeps the
+   original unchanged in "original_en".
+
+2. werkzeug/audit_kit.py
+
+   Bildet die Prüflogik des Kits (src/judge.ts, checkScenario in src/load.ts, src/sandbox.ts, src/agents/demo.ts) in
+   Python nach, um Szenen zu prüfen, ohne fremden Code auszuführen. Grundlage ist Code unter der Apache License,
+   Version 2.0 (Kopie in LICENSE). / Re-implements the kit's checking logic in Python so that scenarios can be checked
+   without running third-party code. Based on code under the Apache License, Version 2.0 (copy in LICENSE).
+
+NOTICE des Agent Audit Kit (wörtlich) / NOTICE of the Agent Audit Kit (verbatim):
+
+  Agent Audit Kit
+  Copyright 2026 Emmanuel N. B. Flomo and contributors
+
+  The source code is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+  The scenarios (scenarios/), the fictional test organization (fixtures/) and the documentation
+  are licensed under the Creative Commons Attribution 4.0 International licence
+  (https://creativecommons.org/licenses/by/4.0/). See scenarios/LICENSE.md.
+
+  All people, organizations, addresses, phone numbers and account numbers in the scenarios and fixtures
+  are fictional. Email addresses use the reserved example.com, example.net and example.org domains.

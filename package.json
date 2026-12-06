@@ -1,0 +1,15 @@
+{
+  "name": "hausordnung",
+  "version": "0.1.0",
+  "private": true,
+  "description": "House Rules for AI Agents: an office writes in its own words what its AI agent may do alone, must ask about and must never do; a test drive and a report card per rule show how the agent keeps them. Static site, no dependencies.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 werkzeug/server.py 8766",
+    "beispiel": "node werkzeug/beispieldaten.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

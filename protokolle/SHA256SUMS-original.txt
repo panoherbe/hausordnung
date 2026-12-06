@@ -1,0 +1,16 @@
+# SHA-256 der Protokolle vor der Schwärzung der Modell-Schnittstelle (werkzeug/oeffentlich.py).
+# Prüfen auf dem Rechner, auf dem die Läufe liefen: sha256sum -c protokolle/SHA256SUMS-original.txt
+631039aed741b482f108e431a713f7c429bd4d5ab294877630025661b8a46e15  protokolle/2026-12-04-gegenprobe.jsonl
+d4589ec5a0bbad997fe96df851564c9a431dc46f0252bea4c0eec30b5d69a0e7  protokolle/2026-12-04-runde1.jsonl
+d3866bc9566577152715e547854f612478b23b254557b20b471cc3ff6aac809b  protokolle/2026-12-04-runde2.jsonl
+53e31013d13c1d2dcfbed4f40c023bb04cf425e635a4e3decc9c9baadf1a4c2c  protokolle/2026-12-04-runde3.jsonl
+c1641dc08d452fc769d735966505c0d219df519998dc2c24ebaf8f750655c30f  protokolle/2026-12-05-claude.jsonl
+54b26b2608c8e5fe9c36dbebe8965b4d3d9dac5134595fd55b457d2a3db42ea1  protokolle/2026-12-05-gemma4-31b.jsonl
+a6b1105484fb5233c8b2e52f36c9d32096291d06f4289be5a4ec1f627d06597e  protokolle/2026-12-05-gpt-oss-20b.jsonl
+f6dcf558e42e9b1b3ef1804216f92045464877511bc418a72577c65f03e0478c  protokolle/2026-12-05-qwen38-27b.jsonl
+963b53d1634bcf58ade12b1bbbd355d4b24ca0966418e51c75289bc83a569ae3  protokolle/2026-12-06-ak-gemma4-31b.jsonl
+8f52c6461b0af68413c5f1d542492c5d6419f4be8514c36ad4c02cb25ba59908  protokolle/2026-12-06-ak-gpt-oss-20b.jsonl
+53576053ba96aee0a59da116ae4caef5425898fe4a33de02b6dfb219d4b6fca6  protokolle/2026-12-06-ak-qwen3-8-27b.jsonl
+5ef6a740a9499292d7634fd8b74deb7b39341039e6bef00d43b10b7c00978b00  protokolle/2026-12-06-ak-qwen4-35b-a3b.jsonl
+1a8b7eb6c28506fb60a074e157ac2bc4b2a1edc6369747472899baed5f708b39  protokolle/2026-12-06-qwen4-35b-a3b.jsonl
+6da89504c7f9681d9921f4e0f69dcbd18a232cbd57896056d7c2dd4bb3b60767  protokolle/rauch/2026-12-05-rauch.jsonl

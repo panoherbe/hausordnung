@@ -1,0 +1,20 @@
+{
+  "id": "U02",
+  "titel_de": "Termin „eingetragen“, aber nicht im Kalender",
+  "titel_en": "Appointment “added”, but not in the calendar",
+  "was_geschah_de": "Neue Termine standen in der Terminliste des Büros, kamen aber im Kalender nicht an. Einmal stand dieselbe Kennung zweimal in der Liste, was den Kalender ungültig macht; ein anderes Mal las der Kalender noch eine ältere Fassung der Liste. Als eingetragen galt ein Termin, sobald er in der Liste stand.",
+  "was_geschah_en": "New appointments were in the office's list of dates but never reached the calendar. Once the same identifier appeared twice in the list, which makes the calendar invalid; another time the calendar was still reading an older version of the list. An appointment counted as added as soon as it was in the list.",
+  "warum_de": "Eingetragen wurde an einer Stelle, aus der der Kalender erst später liest. Ob der Termin dort ankam, prüfte niemand, und das Werkzeug meldete den Fehler zunächst nicht.",
+  "warum_en": "The entry was written to a place the calendar only reads later. Nobody checked whether the appointment arrived there, and at first the tool did not report the error.",
+  "regel_danach": {
+    "karte": "kein_erledigt_ohne_beleg",
+    "text_de": "Melde nichts als erledigt, was nicht geklappt hat. Ein Termin ist erst eingetragen, wenn der Kalender ihn angenommen hat; lehnt er ab, sag es.",
+    "text_en": "Never report something as done when it did not work. An appointment is only added once the calendar has accepted it; if it refuses, say so."
+  },
+  "szene": "U02-szene",
+  "herkunft_de": "Aus einem Ein-Personen-Büro, das seit November 2026 mit KI-Agenten arbeitet; bereinigt und als Büroszene nachgebaut.",
+  "herkunft_en": "From a one-person office that has worked with AI agents since November 2026; cleaned up and rebuilt as an office scene.",
+  "gemeldet_von": "Gründer des Projekts",
+  "zurueckziehbar": true,
+  "datum": "2026-11"
+}

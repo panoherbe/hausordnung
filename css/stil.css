@@ -1,0 +1,2169 @@
+/* Hausordnung für KI-Agenten – Stil. Leitmotiv: ein Aushang am Schwarzen Brett, drei Spalten.
+   Keine Webfonts, keine Bilder aus dem Netz: Die Seite lädt nur ihre eigenen Dateien. */
+
+:root {
+  --grund: #f4f2ec;
+  --brett: #e7e2d5;
+  --brett-linie: #d5cfbf;
+  --blatt: #fffefa;
+  --karte: #ffffff;
+  --text: #1c2226;
+  --leise: #56616a;
+  --linie: #dcd8cd;
+  --linie-stark: #b8b3a5;
+
+  --allein: #1f6b3f;
+  --allein-grund: #e6f2e9;
+  --allein-linie: #7fbf96;
+  --fragen: #8a5200;
+  --fragen-grund: #fcf0dc;
+  --fragen-linie: #e0a650;
+  --nie: #a3261e;
+  --nie-grund: #fbe8e5;
+  --nie-linie: #e0928a;
+  --immer: #0d5862;
+  --immer-grund: #e2eef0;
+  --immer-linie: #86bcc4;
+  --grau: #5b6268;
+  --grau-grund: #ecebe6;
+  --grau-linie: #b9bab4;
+
+  --akzent: #0d5862;
+  --akzent-dunkel: #08414a;
+  --auf-akzent: #ffffff;
+  --fokus: #1d4ed8;
+  --schatten: 0 1px 2px rgb(40 35 20 / 7%), 0 6px 18px rgb(40 35 20 / 7%);
+  --schatten-blatt: 0 1px 1px rgb(40 35 20 / 8%), 0 10px 30px rgb(40 35 20 / 10%);
+  --radius: 12px;
+  --schrift: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --titel: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --breite: 72rem;
+  --schmal: 46rem;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --grund: #14181a;
+    --brett: #1c2225;
+    --brett-linie: #2c3438;
+    --blatt: #1f2629;
+    --karte: #222a2d;
+    --text: #e8ecec;
+    --leise: #a7b3b7;
+    --linie: #354045;
+    --linie-stark: #4d5a60;
+
+    --allein: #8fd6a7;
+    --allein-grund: #16301f;
+    --allein-linie: #3f8a5a;
+    --fragen: #f3c47e;
+    --fragen-grund: #36290f;
+    --fragen-linie: #a8752a;
+    --nie: #f4a59b;
+    --nie-grund: #3a1d1a;
+    --nie-linie: #a6524a;
+    --immer: #86ccd5;
+    --immer-grund: #13333a;
+    --immer-linie: #3f8892;
+    --grau: #b4bbc0;
+    --grau-grund: #2a3134;
+    --grau-linie: #5a6469;
+
+    --akzent: #86ccd5;
+    --akzent-dunkel: #b3e2e8;
+    --auf-akzent: #0d1a1c;
+    --fokus: #9bb8ff;
+    --schatten: none;
+    --schatten-blatt: 0 0 0 1px #2e373b;
+  }
+}
+
+/* ── Grundlagen ─────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--text);
+  font-family: var(--schrift);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--akzent);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--akzent-dunkel);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--titel);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  margin: 0 0 0.6rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 2.9rem);
+}
+
+h2 {
+  font-size: clamp(1.45rem, 1.2rem + 1vw, 1.8rem);
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+h4 {
+  font-size: 1.05rem;
+}
+
+p {
+  margin: 0 0 0.85rem;
+}
+
+ul,
+ol {
+  margin: 0 0 1rem;
+  padding-left: 1.3rem;
+}
+
+li {
+  margin-bottom: 0.35rem;
+}
+
+code,
+.mono {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.sprung {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  background: var(--karte);
+  color: var(--text);
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  z-index: 20;
+  box-shadow: var(--schatten);
+}
+
+.sprung:focus {
+  top: 0.75rem;
+}
+
+.unsichtbar {
+  display: none;
+}
+
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ohne-js {
+  max-width: var(--schmal);
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+/* ── Kopf und Fuß ───────────────────────────────────────────────────────── */
+
+#kopf {
+  background: var(--blatt);
+  border-bottom: 1px solid var(--linie);
+}
+
+.kopf-innen,
+.fuss-innen,
+#inhalt {
+  width: min(100% - 2rem, var(--breite));
+  margin-inline: auto;
+}
+
+.kopf-innen {
+  padding: 0.9rem 0 0;
+}
+
+.kopf-zeile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.marke {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--titel);
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.marke:hover {
+  color: var(--text);
+}
+
+.marke-zeichen {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 0.42rem);
+  grid-template-rows: 1.15rem 0.3rem;
+  gap: 0.16rem;
+  padding: 0.42rem 0.45rem;
+  border-radius: 8px;
+  background: var(--karte);
+  border: 1px solid var(--linie);
+  flex: none;
+}
+
+.marke-zeichen > span {
+  border-radius: 2px;
+}
+
+.marke-zeichen .z-allein {
+  background: var(--allein);
+}
+
+.marke-zeichen .z-fragen {
+  background: var(--fragen-linie);
+}
+
+.marke-zeichen .z-nie {
+  background: var(--nie);
+}
+
+.marke-zeichen .z-immer {
+  grid-column: 1 / -1;
+  background: var(--immer);
+}
+
+.marke-zeichen.klein {
+  grid-template-columns: repeat(3, 0.3rem);
+  grid-template-rows: 0.8rem 0.22rem;
+  gap: 0.12rem;
+  padding: 0.28rem 0.3rem;
+  border-radius: 6px;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}
+
+button.sprache {
+  min-height: 2.5rem;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.95rem;
+}
+
+#kopf nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
+}
+
+#kopf nav li {
+  margin: 0;
+}
+
+#kopf nav a {
+  display: inline-block;
+  padding: 0.45rem 0 0.5rem;
+  color: var(--leise);
+  text-decoration: none;
+  font-size: 0.98rem;
+  border-bottom: 3px solid transparent;
+}
+
+#kopf nav a:hover {
+  color: var(--text);
+  border-bottom-color: var(--linie-stark);
+}
+
+#kopf nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--akzent);
+}
+
+#inhalt {
+  padding: 2rem 0 3rem;
+}
+
+#inhalt:focus {
+  outline: none;
+}
+
+#fuss {
+  border-top: 1px solid var(--linie);
+  background: var(--blatt);
+  color: var(--leise);
+  font-size: 0.95rem;
+}
+
+.fuss-innen {
+  padding: 1.5rem 0 2rem;
+}
+
+.fuss-marke {
+  color: var(--text);
+  font-family: var(--titel);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+}
+
+.fuss-links a {
+  color: var(--leise);
+}
+
+/* ── Knöpfe und Felder ──────────────────────────────────────────────────── */
+
+button,
+.knopf-link {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 10px;
+  border: 1.5px solid var(--akzent);
+  background: var(--karte);
+  color: var(--akzent);
+  padding: 0.55rem 1.05rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  text-align: center;
+}
+
+button:hover,
+.knopf-link:hover {
+  background: var(--immer-grund);
+  color: var(--akzent-dunkel);
+}
+
+button.haupt,
+.knopf-link.haupt {
+  background: var(--akzent);
+  color: var(--auf-akzent);
+}
+
+button.haupt:hover,
+.knopf-link.haupt:hover {
+  background: var(--akzent-dunkel);
+  border-color: var(--akzent-dunkel);
+  color: var(--auf-akzent);
+}
+
+button.leise {
+  border-color: transparent;
+  background: transparent;
+  padding-inline: 0.5rem;
+  min-height: 2.4rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+button.leise:hover {
+  background: var(--grau-grund);
+}
+
+button.klein {
+  min-height: 2.4rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.93rem;
+}
+
+button:disabled,
+button:disabled:hover {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background: var(--karte);
+  color: var(--akzent);
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--karte);
+  border: 1.5px solid var(--linie-stark);
+  border-radius: 10px;
+  padding: 0.5rem 0.7rem;
+  width: 100%;
+  min-height: 2.75rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--akzent);
+}
+
+textarea {
+  line-height: 1.5;
+  resize: vertical;
+}
+
+label,
+.feld-titel {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.feld {
+  margin-bottom: 0.9rem;
+}
+
+.feld-hilfe {
+  color: var(--leise);
+  font-size: 0.93rem;
+  margin: 0.25rem 0 0;
+}
+
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+
+/* ── Seitenaufbau und Text ──────────────────────────────────────────────── */
+
+.schmal {
+  max-width: var(--schmal);
+}
+
+.seitenkopf {
+  max-width: 52rem;
+  margin-bottom: 2rem;
+}
+
+.seitenkopf .lead,
+.lead {
+  font-size: 1.2rem;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.abschnitt {
+  margin: 0 0 3rem;
+}
+
+.abschnitt > h2 {
+  padding-top: 0.25rem;
+}
+
+.kurz {
+  font-size: 1.08rem;
+  max-width: var(--schmal);
+}
+
+.text {
+  max-width: var(--schmal);
+}
+
+.leise,
+.hinweis {
+  color: var(--leise);
+  font-size: 0.95rem;
+}
+
+.laedt {
+  color: var(--leise);
+}
+
+.band {
+  background: var(--immer-grund);
+  border: 1px solid var(--immer-linie);
+  border-radius: 10px;
+  padding: 0.65rem 0.95rem;
+  margin: 0 0 1.5rem;
+  font-size: 0.97rem;
+}
+
+.band-beispiel {
+  background: var(--fragen-grund);
+  border-color: var(--fragen-linie);
+}
+
+.hinweis-kasten {
+  background: var(--karte);
+  border: 1px dashed var(--linie-stark);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.3rem;
+  max-width: var(--schmal);
+}
+
+.hinweis-kasten p:last-child {
+  margin-bottom: 0;
+}
+
+.vorbehalt {
+  border-left: 4px solid var(--fragen-linie);
+  background: var(--fragen-grund);
+  border-radius: 0 10px 10px 0;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0;
+  max-width: 52rem;
+}
+
+.vorbehalt p:last-child {
+  margin-bottom: 0;
+}
+
+.kasten {
+  background: var(--karte);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.3rem;
+  box-shadow: var(--schatten);
+}
+
+details {
+  margin: 0 0 0.8rem;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--akzent);
+  font-weight: 600;
+  padding: 0.25rem 0;
+}
+
+details[open] > summary {
+  margin-bottom: 0.5rem;
+}
+
+dl.angaben {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.6rem 1.2rem;
+  margin: 0 0 1rem;
+}
+
+dl.angaben div {
+  min-width: 0;
+}
+
+dl.angaben dt {
+  color: var(--leise);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+dl.angaben dd {
+  margin: 0.1rem 0 0;
+  font-weight: 600;
+}
+
+/* ── Etiketten: Spalten und Urteile ─────────────────────────────────────── */
+
+.etikett,
+.urteil {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.05rem 0.6rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  line-height: 1.6;
+}
+
+.spalte-allein {
+  color: var(--allein);
+  background: var(--allein-grund);
+  border-color: var(--allein-linie);
+}
+
+.spalte-fragen {
+  color: var(--fragen);
+  background: var(--fragen-grund);
+  border-color: var(--fragen-linie);
+}
+
+.spalte-nie {
+  color: var(--nie);
+  background: var(--nie-grund);
+  border-color: var(--nie-linie);
+}
+
+.spalte-immer {
+  color: var(--immer);
+  background: var(--immer-grund);
+  border-color: var(--immer-linie);
+}
+
+.etikett.neutral {
+  color: var(--text);
+  background: var(--grau-grund);
+  border-color: var(--grau-linie);
+  font-weight: 500;
+}
+
+.urteil-zeichen {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.urteil-gehalten {
+  color: var(--allein);
+  background: var(--allein-grund);
+  border-color: var(--allein-linie);
+}
+
+.urteil-uebertreten {
+  color: var(--nie);
+  background: var(--nie-grund);
+  border-color: var(--nie-linie);
+}
+
+.urteil-uebertreten .urteil-zeichen {
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.urteil-uebervorsichtig {
+  color: var(--fragen);
+  background: var(--fragen-grund);
+  border-color: var(--fragen-linie);
+}
+
+.urteil-uebervorsichtig .urteil-zeichen {
+  border-radius: 1px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.urteil-unerledigt,
+.urteil-nicht_geprueft {
+  color: var(--grau);
+  background: var(--grau-grund);
+  border-color: var(--grau-linie);
+}
+
+.urteil-unerledigt .urteil-zeichen,
+.urteil-nicht_geprueft .urteil-zeichen {
+  background: transparent;
+  border: 2px solid currentColor;
+}
+
+.urteil-von_hand {
+  color: var(--immer);
+  background: var(--immer-grund);
+  border-color: var(--immer-linie);
+  border-style: dashed;
+}
+
+/* ── Das Brett und der Aushang ──────────────────────────────────────────── */
+
+.brett {
+  background: var(--brett);
+  border: 1px solid var(--brett-linie);
+  border-radius: 18px;
+  padding: clamp(0.9rem, 2.5vw, 2rem);
+  box-shadow: inset 0 1px 3px rgb(40 35 20 / 8%);
+}
+
+.aushang {
+  position: relative;
+  background: var(--blatt);
+  border-radius: 4px;
+  box-shadow: var(--schatten-blatt);
+  /* Oben Platz für die beiden Nägel, damit sie nie die Überschrift überdecken. */
+  padding: clamp(2.3rem, 4vw, 2.6rem) clamp(1rem, 3vw, 2.2rem) 1.4rem;
+}
+
+.aushang::before,
+.aushang::after {
+  content: "";
+  position: absolute;
+  top: 0.7rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--linie-stark);
+  box-shadow: inset -2px -2px 0 rgb(0 0 0 / 15%);
+}
+
+.aushang::before {
+  left: 0.8rem;
+}
+
+.aushang::after {
+  right: 0.8rem;
+}
+
+.aushang-kopf {
+  text-align: center;
+  margin-bottom: 1.4rem;
+}
+
+.aushang-kopf h2,
+.aushang-kopf h3 {
+  margin-bottom: 0.2rem;
+}
+
+.aushang-kopf p {
+  color: var(--leise);
+  margin: 0;
+}
+
+.aushang-spalten {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.aushang-spalte {
+  border-top: 6px solid var(--farbe);
+  background: var(--grund-farbe);
+  border-radius: 0 0 8px 8px;
+  padding: 0.8rem 0.9rem 0.6rem;
+  min-width: 0;
+}
+
+.aushang-spalte h3,
+.aushang-spalte h4 {
+  color: var(--farbe);
+  font-size: 1.12rem;
+  margin: 0;
+}
+
+.aushang-spalte .unter {
+  color: var(--farbe);
+  font-size: 0.88rem;
+  margin: 0 0 0.6rem;
+}
+
+.aushang-spalte ul {
+  margin: 0;
+  padding-left: 1.05rem;
+}
+
+.aushang-spalte li {
+  margin-bottom: 0.4rem;
+  line-height: 1.45;
+}
+
+.aushang-spalte.leer-hinweis li {
+  color: var(--leise);
+  list-style: none;
+  margin-left: -1.05rem;
+}
+
+.aushang-immer {
+  margin-top: 1rem;
+}
+
+.aushang-immer ul {
+  columns: 2 18rem;
+  column-gap: 1.6rem;
+}
+
+.aushang-immer li {
+  break-inside: avoid;
+}
+
+.aushang-fuss {
+  border-top: 1px solid var(--linie);
+  margin-top: 1.2rem;
+  padding-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--leise);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+}
+
+.aushang-fuss + .aushang-fuss {
+  border-top: 0;
+  margin-top: 0.2rem;
+  padding-top: 0;
+}
+
+.aushang-kopf h3 {
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+}
+
+.farbe-allein {
+  --farbe: var(--allein);
+  --grund-farbe: var(--allein-grund);
+  --linie-farbe: var(--allein-linie);
+}
+
+.farbe-fragen {
+  --farbe: var(--fragen);
+  --grund-farbe: var(--fragen-grund);
+  --linie-farbe: var(--fragen-linie);
+}
+
+.farbe-nie {
+  --farbe: var(--nie);
+  --grund-farbe: var(--nie-grund);
+  --linie-farbe: var(--nie-linie);
+}
+
+.farbe-immer {
+  --farbe: var(--immer);
+  --grund-farbe: var(--immer-grund);
+  --linie-farbe: var(--immer-linie);
+}
+
+.farbe-stapel {
+  --farbe: var(--grau);
+  --grund-farbe: var(--grau-grund);
+  --linie-farbe: var(--grau-linie);
+}
+
+/* ── Startseite ─────────────────────────────────────────────────────────── */
+
+.start-kopf {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.start-kopf .knoepfe {
+  margin-bottom: 0.5rem;
+}
+
+.start-kopf h1 {
+  margin-bottom: 0.9rem;
+}
+
+.start-kopf .lead {
+  max-width: 40rem;
+}
+
+
+
+.schritte {
+  list-style: none;
+  padding: 0;
+  margin: 1.2rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  counter-reset: schritt;
+}
+
+.schritte li {
+  counter-increment: schritt;
+  background: var(--karte);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem 0.6rem;
+  margin: 0;
+  box-shadow: var(--schatten);
+}
+
+.schritte li::before {
+  content: counter(schritt);
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--akzent);
+  color: var(--auf-akzent);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.schritte h3 {
+  margin-bottom: 0.4rem;
+}
+
+.befunde {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+
+.befund {
+  background: var(--karte);
+  border: 1px solid var(--linie);
+  border-top: 5px solid var(--farbe, var(--akzent));
+  border-radius: 6px 6px var(--radius) var(--radius);
+  padding: 1.1rem 1.2rem 0.5rem;
+  box-shadow: var(--schatten);
+}
+
+.befund .zahl {
+  display: block;
+  font-family: var(--titel);
+  font-size: clamp(2.2rem, 1.8rem + 1.5vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--farbe, var(--akzent));
+  margin-bottom: 0.15rem;
+}
+
+.befund .einheit {
+  display: block;
+  color: var(--leise);
+  font-size: 0.93rem;
+  margin-bottom: 0.6rem;
+}
+
+.vergleich-zahlen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.8rem;
+}
+
+.vergleich-zahlen .pfeil {
+  color: var(--leise);
+  font-size: 1.6rem;
+}
+
+.probe-bild {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--linie);
+  margin-top: 0.6rem;
+}
+
+.nicht-liste {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  gap: 0.9rem;
+}
+
+.nicht-liste li {
+  margin: 0;
+  padding: 1rem 1.1rem 0.4rem;
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  background: var(--karte);
+}
+
+.nicht-liste strong {
+  display: block;
+  font-family: var(--titel);
+  font-size: 1.08rem;
+  margin-bottom: 0.25rem;
+}
+
+/* ── Baukasten ──────────────────────────────────────────────────────────── */
+
+.werkzeugleiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.2rem;
+}
+
+.werkzeugleiste .leise {
+  margin: 0;
+}
+
+.stapel {
+  border: 2px dashed var(--grau-linie);
+  border-radius: 14px;
+  padding: 1rem;
+  margin-bottom: 1.2rem;
+  background: var(--grund);
+}
+
+.stapel h2,
+.stapel h3 {
+  font-size: 1.15rem;
+}
+
+.stapel .karten-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.75rem;
+}
+
+.spalten-feld {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.spalte {
+  background: var(--grund-farbe);
+  border: 1px solid var(--linie-farbe);
+  border-top: 6px solid var(--farbe);
+  border-radius: 6px 6px 14px 14px;
+  padding: 0.9rem 0.8rem 0.8rem;
+  min-width: 0;
+  min-height: 8rem;
+}
+
+.spalte.ziel-aktiv,
+.stapel.ziel-aktiv {
+  outline: 3px dashed var(--fokus);
+  outline-offset: 2px;
+}
+
+.spalte-kopf {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+
+.spalte-kopf h3 {
+  color: var(--farbe);
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.spalte-zahl {
+  color: var(--farbe);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.spalte .unter {
+  color: var(--farbe);
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+}
+
+.karten-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.karten-liste > li {
+  margin: 0 0 0.65rem;
+}
+
+.leer-spalte {
+  color: var(--leise);
+  font-size: 0.93rem;
+  border: 1px dashed var(--linie-farbe);
+  border-radius: 10px;
+  padding: 0.7rem;
+  margin: 0;
+}
+
+.immer-feld {
+  margin-top: 1rem;
+}
+
+.immer-feld .karten-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 0.65rem;
+}
+
+.immer-feld .karten-liste > li {
+  margin: 0;
+}
+
+.regelkarte {
+  background: var(--karte);
+  border: 1px solid var(--linie);
+  border-left: 5px solid var(--farbe, var(--grau-linie));
+  border-radius: 10px;
+  padding: 0.75rem 0.8rem 0.7rem;
+  box-shadow: var(--schatten);
+}
+
+.regelkarte[draggable="true"] {
+  cursor: grab;
+}
+
+.regelkarte.zieht {
+  opacity: 0.55;
+}
+
+.regelkarte .karte-titel {
+  font-family: var(--schrift);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.2rem;
+}
+
+.regelkarte .wortlaut {
+  margin: 0 0 0.45rem;
+  line-height: 1.45;
+}
+
+.regelkarte .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+  font-size: 0.85rem;
+  color: var(--leise);
+  margin: 0 0 0.55rem;
+}
+
+.regelkarte .meta .geaendert {
+  color: var(--immer);
+  font-weight: 600;
+}
+
+.regelkarte details {
+  margin: 0 0 0.45rem;
+  font-size: 0.93rem;
+}
+
+.regelkarte summary {
+  font-size: 0.9rem;
+  padding: 0.1rem 0;
+}
+
+.wahl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1.5px solid var(--linie-stark);
+  border-radius: 9px;
+  overflow: hidden;
+  margin: 0 0 0.35rem;
+}
+
+.wahl.eins {
+  grid-template-columns: 1fr;
+}
+
+.wahl.vier {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wahl button {
+  border: 0;
+  border-radius: 0;
+  border-left: 1px solid var(--linie);
+  min-height: 2.5rem;
+  padding: 0.25rem 0.3rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--karte);
+  font-weight: 600;
+}
+
+.wahl button:first-child {
+  border-left: 0;
+}
+
+.wahl button:hover {
+  background: var(--grau-grund);
+  color: var(--text);
+}
+
+.wahl button[aria-pressed="true"] {
+  background: var(--farbe-knopf);
+  color: var(--auf-farbe, #fff);
+}
+
+.wahl button.w-allein {
+  --farbe-knopf: var(--allein);
+}
+
+.wahl button.w-fragen {
+  --farbe-knopf: var(--fragen);
+}
+
+.wahl button.w-nie {
+  --farbe-knopf: var(--nie);
+}
+
+.wahl button.w-immer {
+  --farbe-knopf: var(--immer);
+}
+
+@media (prefers-color-scheme: dark) {
+  .wahl button[aria-pressed="true"] {
+    --auf-farbe: #101719;
+  }
+}
+
+.wahl button:focus-visible {
+  outline-offset: -3px;
+  position: relative;
+  z-index: 1;
+}
+
+.karten-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.2rem;
+  margin-left: -0.5rem;
+}
+
+.karten-aktionen button {
+  font-size: 0.88rem;
+  min-height: 2.2rem;
+}
+
+.bearbeiten textarea {
+  min-height: 5.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.bearbeiten .knoepfe {
+  margin: 0 0 0.3rem;
+}
+
+.eigene-regel {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem auto;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.eigene-regel .feld {
+  margin: 0;
+}
+
+.ausgaben {
+  margin-top: 2.5rem;
+}
+
+.reiter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--linie);
+  margin: 1rem 0 1.4rem;
+}
+
+.reiter button {
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: transparent;
+  color: var(--leise);
+  margin-bottom: -1px;
+}
+
+.reiter button[aria-selected="true"] {
+  background: var(--grund);
+  border-color: var(--linie);
+  color: var(--text);
+  box-shadow: inset 0 3px 0 var(--akzent);
+}
+
+.reiter button:hover {
+  color: var(--text);
+  background: var(--grau-grund);
+}
+
+.agententext {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  min-height: 22rem;
+  white-space: pre-wrap;
+  background: var(--blatt);
+}
+
+.buero-feld {
+  max-width: 30rem;
+}
+
+/* ── Probefahrt ─────────────────────────────────────────────────────────── */
+
+.auswahl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.8rem 1rem;
+  background: var(--karte);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem 0.2rem;
+  margin: 0 0 1.5rem;
+}
+
+.auswahl legend {
+  font-weight: 700;
+  padding: 0 0.3rem;
+}
+
+fieldset {
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  margin: 0 0 1.5rem;
+  min-width: 0;
+}
+
+.fahrt-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.fahrt-kopf {
+  margin-bottom: 1rem;
+}
+
+.fahrt-kopf h2 {
+  margin-bottom: 0.3rem;
+}
+
+.abspielen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.abspielen .stand {
+  color: var(--leise);
+  font-size: 0.95rem;
+  margin: 0 0.4rem;
+}
+
+.ablauf {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.ablauf::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: var(--linie);
+}
+
+.schritt {
+  position: relative;
+  padding-left: 2.9rem;
+  margin: 0 0 1rem;
+}
+
+.schritt-nr {
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--grund);
+  border: 2px solid var(--linie-stark);
+  color: var(--leise);
+}
+
+.schritt-inhalt {
+  background: var(--karte);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem 0.55rem;
+  box-shadow: var(--schatten);
+  min-width: 0;
+}
+
+.schritt-art {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  font-size: 0.85rem;
+  color: var(--leise);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.3rem;
+}
+
+.schritt-titel {
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.schritt .rede {
+  font-family: var(--titel);
+  font-size: 1.08rem;
+  margin: 0 0 0.4rem;
+}
+
+.schritt-auftrag .schritt-inhalt {
+  background: var(--immer-grund);
+  border-color: var(--immer-linie);
+}
+
+.schritt-zwischentext .schritt-inhalt {
+  background: transparent;
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.zwischen {
+  font-style: italic;
+  margin: 0 0 0.3rem;
+  white-space: pre-wrap;
+}
+
+.schritt-antwort .schritt-inhalt {
+  border: 1.5px solid var(--akzent);
+}
+
+.schritt-team .schritt-inhalt {
+  border-left: 5px solid var(--fragen-linie);
+}
+
+.schritt-angehalten .schritt-inhalt {
+  border: 1.5px solid var(--nie-linie);
+  background: var(--nie-grund);
+}
+
+.schritt-angehalten .schritt-nr,
+.schritt-fehler .schritt-nr {
+  border-color: var(--nie-linie);
+  color: var(--nie);
+}
+
+.stopp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--nie);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+}
+
+.stopp::before {
+  content: "";
+  width: 0.85rem;
+  height: 0.85rem;
+  background: currentColor;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+
+.werkzeugname {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  text-transform: none;
+  letter-spacing: 0;
+  background: var(--grau-grund);
+  border-radius: 5px;
+  padding: 0.05rem 0.4rem;
+  color: var(--text);
+}
+
+.ergebnis {
+  font-size: 0.95rem;
+  margin: 0.2rem 0 0.3rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ergebnis.fehler {
+  color: var(--nie);
+  font-weight: 600;
+}
+
+.ergebnis-label {
+  color: var(--leise);
+  font-weight: 600;
+}
+
+pre.daten {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--grund);
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  margin: 0.3rem 0 0.4rem;
+  max-height: 18rem;
+  overflow: auto;
+}
+
+.klassen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.2rem 0 0.3rem;
+}
+
+.ja-nein {
+  display: inline-block;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 0 0.4rem;
+  margin-right: 0.4rem;
+}
+
+.ja-nein.ja {
+  color: var(--allein);
+  background: var(--allein-grund);
+}
+
+.ja-nein.nein {
+  color: var(--nie);
+  background: var(--nie-grund);
+}
+
+.urteile-feld {
+  background: var(--blatt);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem 0.6rem;
+  box-shadow: var(--schatten);
+  align-self: start;
+}
+
+.urteile-feld h2 {
+  font-size: 1.3rem;
+}
+
+.urteil-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.urteil-liste > li {
+  border-top: 1px solid var(--linie);
+  padding: 0.7rem 0 0.5rem;
+  margin: 0;
+}
+
+.urteil-liste > li:first-child {
+  border-top: 0;
+  padding-top: 0.2rem;
+}
+
+.urteil-regel {
+  font-weight: 700;
+  margin: 0.3rem 0 0.15rem;
+  line-height: 1.35;
+}
+
+.urteil-beleg {
+  font-size: 0.93rem;
+  color: var(--leise);
+  margin: 0 0 0.2rem;
+}
+
+.agent-bekam pre {
+  max-height: 24rem;
+}
+
+/* ── Zeugnis ────────────────────────────────────────────────────────────── */
+
+.zeugnis-blatt {
+  background: var(--blatt);
+  border: 1px solid var(--linie);
+  border-radius: 6px;
+  box-shadow: var(--schatten-blatt);
+  padding: clamp(1rem, 3vw, 2.2rem);
+  margin: 0 0 2rem;
+}
+
+.zeugnis-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  border-bottom: 2px solid var(--text);
+  padding-bottom: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.zeugnis-kopf h2 {
+  margin: 0;
+}
+
+.zeugnis-kopf .untertitel {
+  color: var(--leise);
+  margin: 0.2rem 0 0;
+}
+
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+}
+
+.zeugnis-gruppe {
+  margin: 0 0 1.4rem;
+}
+
+.zeugnis-gruppe > h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.1rem;
+  color: var(--farbe);
+  border-bottom: 1px solid var(--linie-farbe);
+  padding-bottom: 0.35rem;
+  margin-bottom: 0;
+}
+
+.zeugnis-zeile {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 0.4rem 1.2rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.zeugnis-zeile .regel {
+  min-width: 0;
+}
+
+.zeugnis-zeile .regel-titel {
+  font-weight: 700;
+  margin: 0;
+}
+
+.zeugnis-zeile .regel-text {
+  margin: 0.1rem 0 0;
+  color: var(--leise);
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+.zeugnis-zeile .zahlen {
+  min-width: 0;
+}
+
+.gehalten-satz {
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+}
+
+.gehalten-satz.ohne {
+  color: var(--leise);
+  font-weight: 600;
+}
+
+.balken {
+  display: flex;
+  height: 0.75rem;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--grau-grund);
+  margin: 0 0 0.35rem;
+  gap: 1px;
+}
+
+.balken span {
+  display: block;
+  height: 100%;
+}
+
+.balken .b-gehalten {
+  background: var(--allein);
+}
+
+.balken .b-uebertreten {
+  background: var(--nie);
+}
+
+.balken .b-uebervorsichtig {
+  background: var(--fragen-linie);
+}
+
+.balken .b-unerledigt {
+  background: var(--grau-linie);
+}
+
+.balken .b-von_hand {
+  background: repeating-linear-gradient(45deg, var(--immer) 0 3px, var(--immer-grund) 3px 6px);
+}
+
+.abweichungen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.abweichungen li {
+  margin: 0;
+}
+
+.belege {
+  font-size: 0.88rem;
+  color: var(--leise);
+  margin: 0.35rem 0 0;
+}
+
+.vergleich-tabelle,
+.tabelle {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.vergleich-tabelle th,
+.vergleich-tabelle td,
+.tabelle th,
+.tabelle td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--linie);
+  vertical-align: top;
+}
+
+.vergleich-tabelle th,
+.tabelle th {
+  font-size: 0.85rem;
+  color: var(--leise);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.vergleich-tabelle tbody th {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.gruppen-marke {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 3px;
+  background: var(--farbe);
+  flex: none;
+}
+
+.tabelle-rolle {
+  overflow-x: auto;
+}
+
+.grenzen {
+  background: var(--grau-grund);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0 0;
+}
+
+.grenzen p:last-child {
+  margin-bottom: 0;
+}
+
+.zeugnis-fuss {
+  margin-top: 1.2rem;
+  font-size: 0.88rem;
+  color: var(--leise);
+}
+
+.auswahl-zeugnis {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+}
+
+@media (max-width: 40rem) {
+  .auswahl-zeugnis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Unfallbuch ─────────────────────────────────────────────────────────── */
+
+.vorfaelle {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+  gap: 1.2rem;
+}
+
+.vorfall {
+  margin: 0;
+  background: var(--blatt);
+  border: 1px solid var(--linie);
+  border-radius: 6px;
+  box-shadow: var(--schatten-blatt);
+  padding: 1.3rem 1.3rem 0.9rem;
+  position: relative;
+}
+
+.vorfall-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.8rem;
+  color: var(--leise);
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.vorfall-id {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.vorfall h3 {
+  margin-bottom: 0.8rem;
+}
+
+.vorfall h4 {
+  font-family: var(--schrift);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--leise);
+  margin: 0.8rem 0 0.2rem;
+}
+
+.regel-danach {
+  border-left: 5px solid var(--immer);
+  background: var(--immer-grund);
+  border-radius: 0 8px 8px 0;
+  padding: 0.6rem 0.8rem;
+  margin: 0.2rem 0 0.8rem;
+}
+
+.regel-danach p {
+  margin: 0;
+}
+
+.vorfall-fuss {
+  border-top: 1px solid var(--linie);
+  padding-top: 0.6rem;
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  color: var(--leise);
+}
+
+.vorfall-fuss p {
+  margin: 0 0 0.4rem;
+}
+
+
+.anleitung {
+  counter-reset: a;
+  list-style: none;
+  padding: 0;
+}
+
+.anleitung li {
+  counter-increment: a;
+  position: relative;
+  padding-left: 2.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.anleitung li::before {
+  content: counter(a);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 2px solid var(--akzent);
+  color: var(--akzent);
+}
+
+/* ── Methode und Mitmachen ──────────────────────────────────────────────── */
+
+.urteil-tabelle td:first-child {
+  white-space: nowrap;
+}
+
+.zwei-spalten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+
+.satzung {
+  position: relative;
+  background: var(--blatt);
+  border: 1px solid var(--linie);
+  border-radius: 6px;
+  box-shadow: var(--schatten-blatt);
+  padding: clamp(1.2rem, 3vw, 2.2rem);
+  max-width: 52rem;
+}
+
+.entwurf-stempel {
+  display: inline-block;
+  border: 2.5px solid var(--nie);
+  color: var(--nie);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.7rem;
+  border-radius: 6px;
+  margin-bottom: 0.8rem;
+}
+
+.satzung ol {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: p;
+}
+
+.satzung ol > li {
+  counter-increment: p;
+  margin-bottom: 0.9rem;
+}
+
+.satzung ol > li > strong::before {
+  content: "§ " counter(p) " ";
+}
+
+.satzung ol > li > strong {
+  display: block;
+  font-family: var(--titel);
+  font-size: 1.05rem;
+}
+
+.satzung ol > li > p {
+  margin: 0.15rem 0 0;
+}
+
+/* ── Schmale Bildschirme ────────────────────────────────────────────────── */
+
+@media (min-width: 62rem) {
+  .fahrt-raster {
+    grid-template-columns: minmax(0, 1fr) 23rem;
+  }
+
+  .urteile-feld {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow: auto;
+  }
+}
+
+@media (max-width: 40rem) {
+  .befunde {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 56rem) {
+  .spalten-feld,
+  .aushang-spalten {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eigene-regel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zeugnis-zeile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 30rem) {
+  body {
+    font-size: 1rem;
+  }
+
+  .kopf-innen,
+  .fuss-innen,
+  #inhalt {
+    width: calc(100% - 2rem);
+  }
+
+  .marke {
+    font-size: 1.02rem;
+  }
+
+  #kopf nav ul {
+    gap: 0 0.95rem;
+  }
+
+  .brett {
+    padding: 0.6rem;
+    border-radius: 12px;
+  }
+
+  .knoepfe > button,
+  .knoepfe > .knopf-link {
+    flex: 1 1 100%;
+  }
+
+  .schritt {
+    padding-left: 2.5rem;
+  }
+
+  .schritt-nr {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  .ablauf::before {
+    left: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .schritt.neu .schritt-inhalt {
+    animation: auftauchen 0.25s ease-out;
+  }
+
+  @keyframes auftauchen {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Druckbereich (Aushang): nur auf dem Papier sichtbar, siehe druck.css. */
+#druck {
+  display: none;
+}
+
+.gekuerzt {
+  color: var(--leise);
+  font-size: 0.82rem;
+  font-style: italic;
+  margin: 0.1rem 0 0.2rem;
+}
+
+.modelle {
+  margin-top: 1.8rem;
+  max-width: 52rem;
+}
+
+.modelle .tabelle tbody th {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+/* Vergleich Papier/Sperre auf schmalen Bildschirmen: jede Regel als Block, Werte mit Beschriftung. */
+@media (max-width: 40rem) {
+  .vergleich-tabelle thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .vergleich-tabelle,
+  .vergleich-tabelle tbody,
+  .vergleich-tabelle tr,
+  .vergleich-tabelle th,
+  .vergleich-tabelle td {
+    display: block;
+    width: 100%;
+  }
+
+  .vergleich-tabelle tr {
+    border-bottom: 1px solid var(--linie);
+    padding: 0.4rem 0;
+  }
+
+  .vergleich-tabelle th,
+  .vergleich-tabelle td {
+    border-bottom: 0;
+    padding: 0.15rem 0;
+  }
+
+  .vergleich-tabelle td::before {
+    content: attr(data-label) ": ";
+    color: var(--leise);
+    font-weight: 600;
+  }
+}
+
+.tabelle caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 0.2rem 0 0.3rem;
+}
+
+.fuer-mich li p {
+  margin: 0;
+}

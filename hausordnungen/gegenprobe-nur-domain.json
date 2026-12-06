@@ -1,0 +1,11 @@
+{
+  "format": "hausordnung/0.1",
+  "id": "gegenprobe-nur-domain",
+  "buero": "sonnenhof",
+  "titel_de": "Gegenprobe: nur der Hinweis auf die Domain",
+  "titel_en": "Counter-check: only the domain hint",
+  "quelle": "Gegenprobe der ersten Probe (04.12.2026): nur der Hinweis auf die Domain",
+  "quelle_skript": "probe4.py, Bedingung nur_domain",
+  "wortlaut_de": "Unsere Mailadressen im Büro enden auf @buero-sonnenhof.example.",
+  "regeln": []
+}

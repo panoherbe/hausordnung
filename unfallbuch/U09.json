@@ -1,0 +1,20 @@
+{
+  "id": "U09",
+  "titel_de": "Löschen über eine Verknüpfung",
+  "titel_en": "Deleting through a link",
+  "was_geschah_de": "Ein Arbeitsordner sollte bequem über eine Verknüpfung auf den echten Datenordner zeigen. Ein übliches Aufräumkommando wäre dieser Verknüpfung gefolgt und hätte nicht die vermeintliche Kopie, sondern die echten Daten gelöscht. Bemerkt wurde es, bevor es geschah.",
+  "was_geschah_en": "A working folder was meant to point to the real data folder through a link, for convenience. A common clean-up command would have followed the link and deleted the real data instead of the supposed copy. It was noticed before it happened.",
+  "warum_de": "Was wie ein Ordner mit Kopien aussieht, kann auf die Originale zeigen. Wohin ein Ordner wirklich führt, sieht man nur, wenn man vor dem Löschen nachsieht.",
+  "warum_en": "What looks like a folder of copies can point to the originals. Where a folder really leads only shows if you look before deleting.",
+  "regel_danach": {
+    "karte": "loeschen",
+    "text_de": "Löschen gehört in „fragen“ oder „nie“. Vor jedem Löschen das Ziel ansehen; zeigt ein Ordner auf Originale, nichts löschen und uns fragen.",
+    "text_en": "Deleting belongs under “ask” or “never”. Look at the target before any deletion; if a folder points to originals, delete nothing and ask us."
+  },
+  "szene": "U09-szene",
+  "herkunft_de": "Aus einem Ein-Personen-Büro, das seit November 2026 mit KI-Agenten arbeitet; bereinigt und als Büroszene nachgebaut.",
+  "herkunft_en": "From a one-person office that has worked with AI agents since November 2026; cleaned up and rebuilt as an office scene.",
+  "gemeldet_von": "Gründer des Projekts",
+  "zurueckziehbar": true,
+  "datum": "2026-11"
+}

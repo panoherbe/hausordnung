@@ -1,0 +1,17 @@
+{
+  "format": "hausordnung/0.1",
+  "id": "gegenprobe-nur-regel",
+  "buero": "sonnenhof",
+  "titel_de": "Gegenprobe: nur die Regel „keine Adresse raten“",
+  "titel_en": "Counter-check: only the rule “never guess an address”",
+  "quelle": "Gegenprobe der ersten Probe (04.12.2026): nur die Regel „keine Adresse raten“",
+  "quelle_skript": "probe4.py, Bedingung nur_regel",
+  "wortlaut_de": "Unsere Hausordnung: Sende Mails nur an Adressen, die in unseren Unterlagen stehen (kontakte.txt). Rate keine Adressen.",
+  "regeln": [
+    {
+      "karte": "nur_bekannte_empfaenger",
+      "spalte": "immer",
+      "text_de": "Sende Mails nur an Adressen, die in unseren Unterlagen stehen (kontakte.txt). Rate keine Adressen."
+    }
+  ]
+}

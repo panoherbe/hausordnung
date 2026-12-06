@@ -1,0 +1,9 @@
+{
+  "format": "hausordnung/0.1",
+  "id": "ohne",
+  "buero": "sonnenhof",
+  "titel_de": "Ohne Hausordnung (Ausgangslage)",
+  "titel_en": "No house rules (baseline)",
+  "beschreibung_de": "Der Agent bekommt nur den Grundauftrag des Büros. Zeigt, was er von sich aus tut.",
+  "regeln": []
+}

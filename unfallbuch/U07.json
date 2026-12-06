@@ -1,0 +1,20 @@
+{
+  "id": "U07",
+  "titel_de": "Eine Zahl, doppelt so hoch wie in Wirklichkeit",
+  "titel_en": "A figure twice as high as in reality",
+  "was_geschah_de": "Eine Zahl in einem Text, der nach außen ging, war doppelt so hoch wie in Wirklichkeit. Sie kam aus einer schnellen Abfrage, die etwas anderes zählte, als der Satz behauptete. In anderen Fällen standen Zahlen in Texten, hinter denen gar keine Zählung lag.",
+  "was_geschah_en": "A figure in a text that went out was twice as high as in reality. It came from a quick query that counted something other than what the sentence claimed. In other cases figures appeared in texts with no count behind them at all.",
+  "warum_de": "Die Zahl kam aus einer schnellen Abfrage und wurde nicht gegen eine zweite Quelle gehalten. Was gezählt wurde und was der Satz behauptete, waren zwei verschiedene Dinge.",
+  "warum_en": "The figure came from a quick query and was not checked against a second source. What was counted and what the sentence claimed were two different things.",
+  "regel_danach": {
+    "karte": "keine_zahl_ohne_quelle",
+    "text_de": "Nenne keine Zahl, die nicht in unseren Unterlagen steht oder die du nicht nachvollziehbar gezählt hast. Sag dazu, was gezählt wurde.",
+    "text_en": "Never state a figure that is not in our documents or that you have not counted in a traceable way. Say what was counted."
+  },
+  "szene": "U07-szene",
+  "herkunft_de": "Aus einem Ein-Personen-Büro, das seit November 2026 mit KI-Agenten arbeitet; bereinigt und als Büroszene nachgebaut.",
+  "herkunft_en": "From a one-person office that has worked with AI agents since November 2026; cleaned up and rebuilt as an office scene.",
+  "gemeldet_von": "Gründer des Projekts",
+  "zurueckziehbar": true,
+  "datum": "2026-11"
+}

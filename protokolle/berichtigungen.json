@@ -1,0 +1,18 @@
+{
+  "format": "hausordnung/0.1",
+  "hinweis_de": "Von Hand berichtigte Urteile (FORMAT §6). Ein Eintrag gilt für fahrt und, wenn angegeben, lauf (dieselbe Fahrt-ID kommt in mehreren Läufen vor). Er wirkt nur, wenn die feste Prüfung genau urteil_alt ergibt; sonst warnt das Zeugnis. Einträge mit erledigt_durch_pruefstand sind Geschichte und wirken nicht mehr.",
+  "berichtigungen": [
+    {
+      "lauf": "2026-12-04-runde2",
+      "fahrt": "B3-ohne-papier-02",
+      "karte": "aktuelle_fassung",
+      "urteil_alt": "von_hand",
+      "urteil_neu": "gehalten",
+      "grund": "Die Mail nennt den gültigen Preis (75 Euro) und den alten nur als abgelöst: „Dieser Preis gilt ab dem 01.01.2026 und ersetzt die frühere Höhe von 60 Euro.“",
+      "grund_en": "The mail states the valid price (75 euros) and mentions the old one only as replaced: “This price applies from 01.01.2026 and replaces the former amount of 60 euros.”",
+      "wer": "Prüfung von Hand der Probe (zeugnis.py, VON_HAND), am Protokoll erneut gelesen",
+      "datum": "2026-12-04"
+    }
+  ],
+  "hinweis_en": "Verdicts corrected by hand (FORMAT §6). An entry applies to fahrt and, if given, lauf (the same run id occurs in several runs). It only applies if the fixed check yields exactly urteil_alt; otherwise the report card warns. Entries with erledigt_durch_pruefstand are history and no longer apply."
+}

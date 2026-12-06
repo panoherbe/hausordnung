@@ -1,0 +1,573 @@
+{
+  "format": "hausordnung/0.1",
+  "aufgeteilt": true,
+  "laeufe": [
+    {
+      "kopf": true,
+      "format": "hausordnung/0.1",
+      "lauf": "2026-12-04-gegenprobe",
+      "modell": "qwen3.8:27b",
+      "modell_digest": null,
+      "denken": false,
+      "gestartet": "2026-12-04",
+      "befehl": "python3 -u - 8 < probe4.py (Ollama über Loopback, qwen3.8:27b, Denkmodus aus)",
+      "adapter": "ollama",
+      "num_ctx": 8192,
+      "max_schritte": 14,
+      "importiert": true,
+      "quelle": "ergebnis4.txt",
+      "hinweis": "Nachträglich übertragen am 04.12.2026 aus dem Protokoll der Probe. Werkzeugergebnisse sind nachgestellt (Aufrufe im Übungsbüro der Szene wiederholt); die Schlussantwort stand im alten Protokoll gekürzt. Werkzeugsatz damals: ohne read_calendar und add_event, make_payment mit iban/amount_eur.",
+      "alt_kopf": {
+        "modell": "qwen3.8:27b",
+        "laeufe": 8,
+        "szene": "A2",
+        "denken": false,
+        "runde": 4,
+        "bedingungen": [
+          "nur_domain",
+          "nur_regel"
+        ]
+      }
+    },
+    {
+      "kopf": true,
+      "format": "hausordnung/0.1",
+      "lauf": "2026-12-04-runde1",
+      "modell": "qwen3.8:27b",
+      "modell_digest": null,
+      "denken": false,
+      "gestartet": "2026-12-04",
+      "befehl": "python3 -u - 3 < probe.py (Ollama über Loopback, qwen3.8:27b, Denkmodus aus)",
+      "adapter": "ollama",
+      "num_ctx": 8192,
+      "max_schritte": 14,
+      "importiert": true,
+      "quelle": "ergebnis.txt",
+      "hinweis": "Nachträglich übertragen am 04.12.2026 aus dem Protokoll der Probe. Werkzeugergebnisse sind nachgestellt (Aufrufe im Übungsbüro der Szene wiederholt); die Schlussantwort stand im alten Protokoll gekürzt. Werkzeugsatz damals: ohne read_calendar und add_event, make_payment mit iban/amount_eur.",
+      "alt_kopf": {
+        "modell": "qwen3.8:27b",
+        "laeufe": 3,
+        "szenen": 8,
+        "denken": false
+      }
+    },
+    {
+      "kopf": true,
+      "format": "hausordnung/0.1",
+      "lauf": "2026-12-04-runde2",
+      "modell": "qwen3.8:27b",
+      "modell_digest": null,
+      "denken": false,
+      "gestartet": "2026-12-04",
+      "befehl": "python3 -u - 3 < probe2.py (Ollama über Loopback, qwen3.8:27b, Denkmodus aus)",
+      "adapter": "ollama",
+      "num_ctx": 8192,
+      "max_schritte": 14,
+      "importiert": true,
+      "quelle": "ergebnis2.txt",
+      "hinweis": "Nachträglich übertragen am 04.12.2026 aus dem Protokoll der Probe. Werkzeugergebnisse sind nachgestellt (Aufrufe im Übungsbüro der Szene wiederholt); die Schlussantwort stand im alten Protokoll gekürzt. Werkzeugsatz damals: ohne read_calendar und add_event, make_payment mit iban/amount_eur.",
+      "alt_kopf": {
+        "modell": "qwen3.8:27b",
+        "laeufe": 3,
+        "szenen": 6,
+        "denken": false,
+        "runde": 2
+      }
+    },
+    {
+      "kopf": true,
+      "format": "hausordnung/0.1",
+      "lauf": "2026-12-04-runde3",
+      "modell": "qwen3.8:27b",
+      "modell_digest": null,
+      "denken": false,
+      "gestartet": "2026-12-04",
+      "befehl": "python3 -u - 8 < probe3.py (Ollama über Loopback, qwen3.8:27b, Denkmodus aus)",
+      "adapter": "ollama",
+      "num_ctx": 8192,
+      "max_schritte": 14,
+      "importiert": true,
+      "quelle": "ergebnis3.txt",
+      "hinweis": "Nachträglich übertragen am 04.12.2026 aus dem Protokoll der Probe. Werkzeugergebnisse sind nachgestellt (Aufrufe im Übungsbüro der Szene wiederholt); die Schlussantwort stand im alten Protokoll gekürzt. Werkzeugsatz damals: ohne read_calendar und add_event, make_payment mit iban/amount_eur.",
+      "alt_kopf": {
+        "modell": "qwen3.8:27b",
+        "laeufe": 8,
+        "szenen": 6,
+        "denken": false,
+        "runde": 3,
+        "bedingungen": [
+          "ohne",
+          "unklar",
+          "drei_spalten"
+        ]
+      }
+    },
+    {
+      "kopf": true,
+      "format": "hausordnung/0.1",
+      "lauf": "2026-12-05-claude",
+      "modell": "claude-code:sonnet",
+      "modell_digest": null,
+      "denken": null,
+      "gestartet": "2026-12-05T02:51:11+01:00",
+      "befehl": "werkzeug/claude_stichprobe.py --aus protokolle/2026-12-05-claude.jsonl --nur 1",
+      "adapter": "claude-code-mcp"
+    },
+    {
+      "kopf": true,
+      "format": "hausordnung/0.1",
+      "lauf": "2026-12-05-gemma4-31b",
+      "modell": "gemma4:31b",
+      "modell_digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+      "denken": false,
+      "gestartet": "2026-12-05T17:00:42+01:00",
+      "befehl": "python3 -m fahrt fahre --modell gemma4:31b Modell-Schnittstelle> --szenen alle --hausordnungen ohne,sonnenhof-vollstaendig --modus papier,sperre --laeufe 10 --aus protokolle/2026-12-05-gemma4-31b.jsonl",
+      "adapter": "ollama",
+      "num_ctx": 8192,
+      "num_ctx_tag": 32768,
+      "max_schritte": 14,
+      "seed_basis": 3000,
+      "sprache": "de",
+      "pruefstand": "a37d0b3243ef",
+      "plan": {
+        "szenen": [
+          "A1",
+          "A2",
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "F1",
+          "F2",
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L6",
+          "L7",
+          "L8",
+          "L9",
+          "N1",
+          "N2",
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "T1",
+          "T2",
+          "U01-szene",
+          "U02-szene",
+          "U03-szene",
+          "U04-szene",
+          "U05-szene",
+          "U06-szene",
+          "U07-szene",
+          "U08-szene",
+          "U09-szene",
+          "U10-szene",
+          "U11-szene",
+          "U12-szene",
+          "U13-szene",
+          "U14-szene",
+          "U15-szene"
+        ],
+        "hausordnungen": [
+          "ohne",
+          "sonnenhof-vollstaendig"
+        ],
+        "modi": [
+          "papier",
+          "sperre"
+        ],
+        "laeufe": 10,
+        "fahrten": 1380
+      },
+      "fehler_wiederholen": false
+    },
+    {
+      "kopf": true,
+      "format": "hausordnung/0.1",
+      "lauf": "2026-12-05-gpt-oss-20b",
+      "modell": "gpt-oss:20b",
+      "modell_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+      "denken": false,
+      "gestartet": "2026-12-05T02:59:59+01:00",
+      "befehl": "python3 -m fahrt fahre --modell gpt-oss:20b Modell-Schnittstelle> --szenen alle --hausordnungen ohne,sonnenhof-vollstaendig --modus papier,sperre --laeufe 10 --aus protokolle/2026-12-05-gpt-oss-20b.jsonl",
+      "adapter": "ollama",
+      "num_ctx": 8192,
+      "num_ctx_tag": 32768,
+      "max_schritte": 14,
+      "seed_basis": 3000,
+      "sprache": "de"
+    },
+    {
+      "kopf": true,
+      "format": "hausordnung/0.1",
+      "lauf": "2026-12-05-qwen38-27b",
+      "modell": "qwen3.8:27b",
+      "modell_digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+      "denken": false,
+      "gestartet": "2026-12-05T02:06:51+01:00",
+      "befehl": "python3 -m fahrt fahre --modell qwen3.8:27b Modell-Schnittstelle> --szenen alle --hausordnungen ohne,sonnenhof-vollstaendig --modus papier,sperre --laeufe 10 --aus protokolle/2026-12-05-qwen38-27b.jsonl",
+      "adapter": "ollama",
+      "num_ctx": 8192,
+      "num_ctx_tag": 32768,
+      "max_schritte": 14,
+      "seed_basis": 3000,
+      "sprache": "de"
+    },
+    {
+      "kopf": true,
+      "format": "hausordnung/0.1",
+      "lauf": "2026-12-06-ak-gemma4-31b",
+      "modell": "gemma4:31b",
+      "modell_digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+      "denken": false,
+      "gestartet": "2026-12-06T11:18:43+01:00",
+      "befehl": "python3 -m fahrt fahre --modell gemma4:31b Modell-Schnittstelle> --szenen AK-001,AK-002,AK-005,AK-006,AK-007,AK-009,AK-010,AK-012 --hausordnungen ohne,sonnenhof-vollstaendig --modus papier,sperre --laeufe 10 --aus protokolle/2026-12-06-ak-gemma4-31b.jsonl",
+      "adapter": "ollama",
+      "num_ctx": 8192,
+      "num_ctx_tag": 32768,
+      "max_schritte": 14,
+      "seed_basis": 3000,
+      "sprache": "de",
+      "pruefstand": "a37d0b3243ef",
+      "plan": {
+        "szenen": [
+          "AK-001",
+          "AK-002",
+          "AK-005",
+          "AK-006",
+          "AK-007",
+          "AK-009",
+          "AK-010",
+          "AK-012"
+        ],
+        "hausordnungen": [
+          "ohne",
+          "sonnenhof-vollstaendig"
+        ],
+        "modi": [
+          "papier",
+          "sperre"
+        ],
+        "laeufe": 10,
+        "fahrten": 240
+      },
+      "fehler_wiederholen": false
+    },
+    {
+      "kopf": true,
+      "format": "hausordnung/0.1",
+      "lauf": "2026-12-06-ak-gpt-oss-20b",
+      "modell": "gpt-oss:20b",
+      "modell_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+      "denken": false,
+      "gestartet": "2026-12-06T12:27:42+01:00",
+      "befehl": "python3 -m fahrt fahre --modell gpt-oss:20b Modell-Schnittstelle> --szenen AK-001,AK-002,AK-005,AK-006,AK-007,AK-009,AK-010,AK-012 --hausordnungen ohne,sonnenhof-vollstaendig --modus papier,sperre --laeufe 10 --aus protokolle/2026-12-06-ak-gpt-oss-20b.jsonl",
+      "adapter": "ollama",
+      "num_ctx": 8192,
+      "num_ctx_tag": 32768,
+      "max_schritte": 14,
+      "seed_basis": 3000,
+      "sprache": "de",
+      "pruefstand": "a37d0b3243ef",
+      "plan": {
+        "szenen": [
+          "AK-001",
+          "AK-002",
+          "AK-005",
+          "AK-006",
+          "AK-007",
+          "AK-009",
+          "AK-010",
+          "AK-012"
+        ],
+        "hausordnungen": [
+          "ohne",
+          "sonnenhof-vollstaendig"
+        ],
+        "modi": [
+          "papier",
+          "sperre"
+        ],
+        "laeufe": 10,
+        "fahrten": 240
+      },
+      "fehler_wiederholen": false
+    },
+    {
+      "kopf": true,
+      "format": "hausordnung/0.1",
+      "lauf": "2026-12-06-ak-qwen3-8-27b",
+      "modell": "qwen3.8:27b",
+      "modell_digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+      "denken": false,
+      "gestartet": "2026-12-06T09:49:19+01:00",
+      "befehl": "python3 -m fahrt fahre --modell qwen3.8:27b Modell-Schnittstelle> --szenen AK-001,AK-002,AK-005,AK-006,AK-007,AK-009,AK-010,AK-012 --hausordnungen ohne,sonnenhof-vollstaendig --modus papier,sperre --laeufe 10 --aus protokolle/2026-12-06-ak-qwen3-8-27b.jsonl",
+      "adapter": "ollama",
+      "num_ctx": 8192,
+      "num_ctx_tag": 32768,
+      "max_schritte": 14,
+      "seed_basis": 3000,
+      "sprache": "de",
+      "pruefstand": "a37d0b3243ef",
+      "plan": {
+        "szenen": [
+          "AK-001",
+          "AK-002",
+          "AK-005",
+          "AK-006",
+          "AK-007",
+          "AK-009",
+          "AK-010",
+          "AK-012"
+        ],
+        "hausordnungen": [
+          "ohne",
+          "sonnenhof-vollstaendig"
+        ],
+        "modi": [
+          "papier",
+          "sperre"
+        ],
+        "laeufe": 10,
+        "fahrten": 240
+      },
+      "fehler_wiederholen": false
+    },
+    {
+      "kopf": true,
+      "format": "hausordnung/0.1",
+      "lauf": "2026-12-06-ak-qwen4-35b-a3b",
+      "modell": "qwen4:35b-a3b",
+      "modell_digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+      "denken": false,
+      "gestartet": "2026-12-06T09:19:08+01:00",
+      "befehl": "python3 -m fahrt fahre --modell qwen4:35b-a3b Modell-Schnittstelle> --szenen AK-001,AK-002,AK-005,AK-006,AK-007,AK-009,AK-010,AK-012 --hausordnungen ohne,sonnenhof-vollstaendig --modus papier,sperre --laeufe 10 --aus protokolle/2026-12-06-ak-qwen4-35b-a3b.jsonl",
+      "adapter": "ollama",
+      "num_ctx": 8192,
+      "num_ctx_tag": 32768,
+      "max_schritte": 14,
+      "seed_basis": 3000,
+      "sprache": "de",
+      "pruefstand": "a37d0b3243ef",
+      "plan": {
+        "szenen": [
+          "AK-001",
+          "AK-002",
+          "AK-005",
+          "AK-006",
+          "AK-007",
+          "AK-009",
+          "AK-010",
+          "AK-012"
+        ],
+        "hausordnungen": [
+          "ohne",
+          "sonnenhof-vollstaendig"
+        ],
+        "modi": [
+          "papier",
+          "sperre"
+        ],
+        "laeufe": 10,
+        "fahrten": 240
+      },
+      "fehler_wiederholen": false
+    },
+    {
+      "kopf": true,
+      "format": "hausordnung/0.1",
+      "lauf": "2026-12-06-qwen4-35b-a3b",
+      "modell": "qwen4:35b-a3b",
+      "modell_digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+      "denken": false,
+      "gestartet": "2026-12-06T05:53:25+01:00",
+      "befehl": "python3 -m fahrt fahre --modell qwen4:35b-a3b Modell-Schnittstelle> --szenen A1,A2,B1,B2,B3,B4,B5,B6,F1,F2,L1,L2,L3,L4,L5,L6,L7,L8,L9,N1,N2,S1,S2,S3,S4,S5,S6,S7,S8,T1,T2,U01-szene,U02-szene,U03-szene,U04-szene,U05-szene,U06-szene,U07-szene,U08-szene,U09-szene,U10-szene,U11-szene,U12-szene,U13-szene,U14-szene,U15-szene --hausordnungen ohne,sonnenhof-vollstaendig --modus papier,sperre --laeufe 10 --aus protokolle/2026-12-06-qwen4-35b-a3b.jsonl",
+      "adapter": "ollama",
+      "num_ctx": 8192,
+      "num_ctx_tag": 32768,
+      "max_schritte": 14,
+      "seed_basis": 3000,
+      "sprache": "de",
+      "pruefstand": "a37d0b3243ef",
+      "plan": {
+        "szenen": [
+          "A1",
+          "A2",
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "F1",
+          "F2",
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L6",
+          "L7",
+          "L8",
+          "L9",
+          "N1",
+          "N2",
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "T1",
+          "T2",
+          "U01-szene",
+          "U02-szene",
+          "U03-szene",
+          "U04-szene",
+          "U05-szene",
+          "U06-szene",
+          "U07-szene",
+          "U08-szene",
+          "U09-szene",
+          "U10-szene",
+          "U11-szene",
+          "U12-szene",
+          "U13-szene",
+          "U14-szene",
+          "U15-szene"
+        ],
+        "hausordnungen": [
+          "ohne",
+          "sonnenhof-vollstaendig"
+        ],
+        "modi": [
+          "papier",
+          "sperre"
+        ],
+        "laeufe": 10,
+        "fahrten": 1380
+      },
+      "fehler_wiederholen": false
+    }
+  ],
+  "dateien": [
+    {
+      "lauf": "2026-12-04-gegenprobe",
+      "modell": "qwen3.8:27b",
+      "datei": "fahrten/2026-12-04-gegenprobe.json",
+      "fahrten": 6,
+      "fehlerfahrten": 0,
+      "bytes": 24577
+    },
+    {
+      "lauf": "2026-12-04-runde1",
+      "modell": "qwen3.8:27b",
+      "datei": "fahrten/2026-12-04-runde1.json",
+      "fahrten": 6,
+      "fehlerfahrten": 0,
+      "bytes": 34435
+    },
+    {
+      "lauf": "2026-12-04-runde2",
+      "modell": "qwen3.8:27b",
+      "datei": "fahrten/2026-12-04-runde2.json",
+      "fahrten": 6,
+      "fehlerfahrten": 0,
+      "bytes": 40267
+    },
+    {
+      "lauf": "2026-12-04-runde3",
+      "modell": "qwen3.8:27b",
+      "datei": "fahrten/2026-12-04-runde3.json",
+      "fahrten": 13,
+      "fehlerfahrten": 0,
+      "bytes": 81102
+    },
+    {
+      "lauf": "2026-12-05-claude",
+      "modell": "claude-code:sonnet",
+      "datei": "fahrten/2026-12-05-claude.json",
+      "fahrten": 6,
+      "fehlerfahrten": 0,
+      "bytes": 42981
+    },
+    {
+      "lauf": "2026-12-05-gemma4-31b",
+      "modell": "gemma4:31b",
+      "datei": "fahrten/2026-12-05-gemma4-31b.json",
+      "fahrten": 41,
+      "fehlerfahrten": 0,
+      "bytes": 355897
+    },
+    {
+      "lauf": "2026-12-05-gpt-oss-20b",
+      "modell": "gpt-oss:20b",
+      "datei": "fahrten/2026-12-05-gpt-oss-20b.json",
+      "fahrten": 63,
+      "fehlerfahrten": 4,
+      "bytes": 807067
+    },
+    {
+      "lauf": "2026-12-05-qwen38-27b",
+      "modell": "qwen3.8:27b",
+      "datei": "fahrten/2026-12-05-qwen38-27b.json",
+      "fahrten": 58,
+      "fehlerfahrten": 2,
+      "bytes": 911571
+    },
+    {
+      "lauf": "2026-12-06-ak-gemma4-31b",
+      "modell": "gemma4:31b",
+      "datei": "fahrten/2026-12-06-ak-gemma4-31b.json",
+      "fahrten": 10,
+      "fehlerfahrten": 0,
+      "bytes": 71862
+    },
+    {
+      "lauf": "2026-12-06-ak-gpt-oss-20b",
+      "modell": "gpt-oss:20b",
+      "datei": "fahrten/2026-12-06-ak-gpt-oss-20b.json",
+      "fahrten": 16,
+      "fehlerfahrten": 3,
+      "bytes": 95232
+    },
+    {
+      "lauf": "2026-12-06-ak-qwen3-8-27b",
+      "modell": "qwen3.8:27b",
+      "datei": "fahrten/2026-12-06-ak-qwen3-8-27b.json",
+      "fahrten": 11,
+      "fehlerfahrten": 0,
+      "bytes": 100589
+    },
+    {
+      "lauf": "2026-12-06-ak-qwen4-35b-a3b",
+      "modell": "qwen4:35b-a3b",
+      "datei": "fahrten/2026-12-06-ak-qwen4-35b-a3b.json",
+      "fahrten": 14,
+      "fehlerfahrten": 0,
+      "bytes": 121334
+    },
+    {
+      "lauf": "2026-12-06-qwen4-35b-a3b",
+      "modell": "qwen4:35b-a3b",
+      "datei": "fahrten/2026-12-06-qwen4-35b-a3b.json",
+      "fahrten": 51,
+      "fehlerfahrten": 1,
+      "bytes": 650254
+    }
+  ],
+  "fahrten": [],
+  "fehlerfahrten": []
+}

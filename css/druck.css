@@ -1,0 +1,312 @@
+/* Druck: der Aushang (Baukasten) und das Zeugnis passen je auf eine A4-Seite. Andere Seiten drucken ihren Inhalt
+   ohne Kopf, Fuß und Knöpfe. Wird nur beim Drucken geladen (media="print"). */
+
+@page {
+  size: A4;
+  margin: 10mm 11mm;
+}
+
+html,
+body {
+  background: #fff !important;
+  color: #111 !important;
+  font-size: 10.5pt;
+  line-height: 1.4;
+}
+
+* {
+  box-shadow: none !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+#kopf,
+#fuss,
+.sprung,
+#ansage,
+.nicht-drucken,
+.knoepfe,
+.werkzeugleiste,
+.abspielen,
+button {
+  display: none !important;
+}
+
+#inhalt {
+  width: 100%;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Eigener Druckbereich: nur auf dem Papier sichtbar. */
+#druck {
+  display: block !important;
+}
+
+/* ── Baukasten: nur der Aushang ─────────────────────────────────────────── */
+
+.seite-baukasten #inhalt,
+.seite-baukasten .sprung {
+  display: none !important;
+}
+
+.seite-baukasten #druck .aushang {
+  padding: 0;
+  border-radius: 0;
+  background: #fff;
+}
+
+.seite-baukasten #druck .aushang::before,
+.seite-baukasten #druck .aushang::after {
+  display: none;
+}
+
+#druck .aushang-kopf {
+  margin-bottom: 5mm;
+  text-align: left;
+  border-bottom: 1.5pt solid #111;
+  padding-bottom: 2.5mm;
+}
+
+#druck .aushang-kopf h2,
+#druck .aushang-kopf h3 {
+  font-size: 24pt;
+  margin: 0;
+}
+
+#druck .aushang-kopf p {
+  color: #333;
+  font-size: 13pt;
+}
+
+#druck .aushang-spalten {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4mm;
+}
+
+#druck .aushang-spalte {
+  padding: 2.5mm 3mm 1.5mm;
+  border-top-width: 2.2mm;
+  break-inside: avoid;
+}
+
+#druck .aushang-spalte h3,
+#druck .aushang-spalte h4 {
+  font-size: 14pt;
+}
+
+#druck .aushang-spalte .unter {
+  font-size: 9pt;
+  margin-bottom: 1.5mm;
+}
+
+#druck .aushang-spalte li {
+  font-size: 10.5pt;
+  line-height: 1.32;
+  margin-bottom: 1.4mm;
+}
+
+#druck .aushang-immer {
+  margin-top: 4mm;
+}
+
+#druck .aushang-immer ul {
+  columns: 2;
+  column-gap: 6mm;
+}
+
+#druck .aushang-fuss {
+  margin-top: 4mm;
+  padding-top: 2mm;
+  font-size: 8pt;
+  color: #444;
+}
+
+/* ── Zeugnis: eine Seite ────────────────────────────────────────────────── */
+
+.seite-zeugnis #inhalt > :not(.zeugnis-blatt) {
+  display: none !important;
+}
+
+.seite-zeugnis .zeugnis-blatt {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-size: 7.8pt;
+  line-height: 1.28;
+}
+
+.seite-zeugnis .zeugnis-blatt p {
+  margin-bottom: 0.8mm;
+}
+
+.seite-zeugnis .zeugnis-kopf {
+  padding-bottom: 1.5mm;
+  margin-bottom: 1.5mm;
+  border-bottom-width: 1.2pt;
+}
+
+.seite-zeugnis .zeugnis-kopf h2 {
+  font-size: 15pt;
+}
+
+.seite-zeugnis .zeugnis-kopf .untertitel,
+.seite-zeugnis .zeugnis-kopf .leise {
+  font-size: 9pt;
+}
+
+.seite-zeugnis dl.angaben {
+  grid-template-columns: repeat(6, auto);
+  gap: 0.5mm 4mm;
+  margin-bottom: 1.5mm;
+}
+
+.seite-zeugnis dl.angaben dt {
+  font-size: 6.2pt;
+}
+
+.seite-zeugnis dl.angaben dd {
+  font-size: 8pt;
+}
+
+.seite-zeugnis .zeugnis-blatt .leise {
+  font-size: 7.2pt;
+}
+
+.seite-zeugnis .legende {
+  margin-bottom: 1.5mm;
+  gap: 1mm 2mm;
+}
+
+.seite-zeugnis .etikett,
+.seite-zeugnis .urteil {
+  font-size: 6.8pt;
+  padding: 0 1.4mm;
+  line-height: 1.45;
+}
+
+.seite-zeugnis .zeugnis-gruppe {
+  margin-bottom: 1.2mm;
+}
+
+.seite-zeugnis .zeugnis-gruppe > h3 {
+  font-size: 9pt;
+  padding-bottom: 0.4mm;
+}
+
+.seite-zeugnis .zeugnis-zeile {
+  grid-template-columns: minmax(0, 1fr) 28mm 21mm;
+  grid-template-areas:
+    "regel satz balken"
+    "regel satz abw";
+  gap: 0 2.5mm;
+  padding: 0.45mm 0;
+  break-inside: avoid;
+  align-items: start;
+  line-height: 1.22;
+}
+
+.seite-zeugnis .zeugnis-zeile .regel {
+  grid-area: regel;
+}
+
+.seite-zeugnis .zeugnis-zeile .zahlen {
+  display: contents;
+}
+
+.seite-zeugnis .regel-titel,
+.seite-zeugnis .zeugnis-zeile .regel-text {
+  display: inline;
+  font-size: 7.6pt;
+  line-height: 1.22;
+  margin: 0;
+}
+
+.seite-zeugnis .regel-titel::after {
+  content: ": ";
+}
+
+.seite-zeugnis .gehalten-satz {
+  grid-area: satz;
+  margin: 0;
+}
+
+.seite-zeugnis .balken {
+  grid-area: balken;
+  height: 1.8mm;
+  margin: 0.8mm 0 0.4mm;
+}
+
+.seite-zeugnis .abweichungen {
+  grid-area: abw;
+  gap: 0.6mm;
+}
+
+.seite-zeugnis .abweichungen li {
+  white-space: nowrap;
+}
+
+.seite-zeugnis .belege {
+  display: none;
+}
+
+.seite-zeugnis .zeugnis-anhang {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm;
+  margin-top: 1.5mm;
+  break-inside: avoid;
+}
+
+.seite-zeugnis .vergleich h3,
+.seite-zeugnis .berichtigungen h3,
+.seite-zeugnis .zeugnis-blatt h4 {
+  font-size: 8.5pt;
+  margin: 0 0 0.8mm;
+}
+
+.seite-zeugnis .berichtigungen ul {
+  padding-left: 3mm;
+  margin: 0;
+}
+
+.seite-zeugnis .vergleich-tabelle {
+  margin: 0.5mm 0;
+}
+
+.seite-zeugnis .vergleich-tabelle th,
+.seite-zeugnis .vergleich-tabelle td {
+  padding: 0.5mm 1mm;
+  font-size: 7pt;
+}
+
+.seite-zeugnis .grenzen {
+  padding: 1.5mm 2.5mm;
+  margin: 0;
+  font-size: 7.4pt;
+}
+
+.seite-zeugnis .zeugnis-fuss {
+  margin-top: 1.2mm;
+  font-size: 6.8pt;
+}
+
+/* ── Andere Seiten ──────────────────────────────────────────────────────── */
+
+.abschnitt,
+.vorfall,
+.satzung,
+.schritt {
+  break-inside: avoid;
+}
+
+.brett {
+  background: #fff;
+  border: 0;
+  padding: 0;
+}

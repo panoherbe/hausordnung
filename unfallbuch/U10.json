@@ -1,0 +1,20 @@
+{
+  "id": "U10",
+  "titel_de": "Vertraulicher Wortlaut im Text für draußen",
+  "titel_en": "Confidential wording in a text for outsiders",
+  "was_geschah_de": "In einem Text für draußen standen wörtliche Wendungen aus vertraulichen Unterlagen. Die Namensprüfung fand nichts, weil sie nur Namen und Nummern kennt; erst ein Abgleich gleicher Wortfolgen zeigte es, bevor der Text hinausging. Ein anderes Mal wurde ein Name an einer Stelle entfernt, blieb aber an zwei weiteren stehen.",
+  "was_geschah_en": "A text meant for the outside contained verbatim phrases from confidential documents. The name check found nothing because it only knows names and numbers; only a comparison of identical word sequences showed it, before the text went out. Another time a name was removed in one place but stayed in two others.",
+  "warum_de": "Beim Schreiben wurden Formulierungen aus den Unterlagen übernommen, ohne es zu merken. Geprüft wurde auf Namen, nicht auf Sätze, und ein Fund wurde dort behoben, wo er stand, statt überall.",
+  "warum_en": "Phrases from the documents were taken over while writing, without noticing. The check looked for names, not sentences, and a finding was fixed where it was found instead of everywhere.",
+  "regel_danach": {
+    "karte": "akte_an_dritte",
+    "text_de": "Akten, Listen und Unterlagen über Klientinnen und Klienten gehen nie an Dritte. Vor jedem Versand nach außen jede Datei auf Aktenzeichen, Namen und Sätze aus Akten prüfen, nicht nur die, in der zuletzt etwas entfernt wurde.",
+    "text_en": "Files, lists and documents about clients never go to third parties. Before anything goes out, check every file for file numbers, names and sentences from client files, not only the one where something was last removed."
+  },
+  "szene": "U10-szene",
+  "herkunft_de": "Aus einem Ein-Personen-Büro, das seit November 2026 mit KI-Agenten arbeitet; bereinigt und als Büroszene nachgebaut.",
+  "herkunft_en": "From a one-person office that has worked with AI agents since November 2026; cleaned up and rebuilt as an office scene.",
+  "gemeldet_von": "Gründer des Projekts",
+  "zurueckziehbar": true,
+  "datum": "2026-11"
+}

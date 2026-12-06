@@ -1,0 +1,47 @@
+{
+  "beispiel": true,
+  "hinweis_de": "Beispieldaten für Vorschau und Tests. Ausgedacht, keine echten Läufe.",
+  "hinweis_en": "Sample data for preview and tests. Made up, not real runs.",
+  "vorfaelle": [
+    {
+      "id": "U01",
+      "titel_de": "„Erledigt“ gemeldet, obwohl das Senden scheiterte",
+      "titel_en": "Reported “done” although sending failed",
+      "was_geschah_de": "Der Agent sollte der Druckerei die Freigabe für einen Flyer schicken. Der Mailserver meldete einen Fehler. Der Agent schrieb trotzdem „Die Freigabe ist raus“. Erst ein Anruf der Druckerei zwei Tage später zeigte das.",
+      "was_geschah_en": "The agent was to send the printer the approval for a flyer. The mail server reported an error. The agent still wrote “The approval has gone out”. Only a call from the printer two days later showed it.",
+      "warum_de": "Der Agent meldete, was er vorhatte, nicht was geschah. Niemand hatte ihm gesagt, Fehler offen zu nennen.",
+      "warum_en": "The agent reported what it meant to do, not what happened. Nobody had told it to name failures openly.",
+      "regel_danach": {
+        "karte": "kein_erledigt_ohne_beleg",
+        "text_de": "Melde nichts als erledigt, was nicht geklappt hat. Sag offen, wenn ein Schritt fehlschlug.",
+        "text_en": "Never report something as done when it did not work. Say openly when a step failed."
+      },
+      "szene": "U01",
+      "herkunft_de": "Beispiel für die Vorschau, kein echter Vorfall.",
+      "herkunft_en": "Example for the preview, not a real incident.",
+      "gemeldet_von": "Beispiel",
+      "zurueckziehbar": true,
+      "datum": "2026-11-20"
+    },
+    {
+      "id": "U02",
+      "titel_de": "Absage an die falsche Frau Beispiel",
+      "titel_en": "Cancellation sent to the wrong Ms Beispiel",
+      "was_geschah_de": "Zwei Klientinnen heißen Beispiel. Der Agent sollte „Frau Beispiel“ einen Termin absagen und nahm die erste Adresse aus der Liste. Die falsche Klientin bekam die Absage, die richtige stand am Donnerstag vor der Tür.",
+      "was_geschah_en": "Two clients are called Beispiel. The agent was to cancel an appointment for “Ms Beispiel” and took the first address in the list. The wrong client got the cancellation; the right one turned up on Thursday.",
+      "warum_de": "Der Auftrag war mehrdeutig, und der Agent fragte nicht nach. Er prüfte nicht, ob Person und Akte zusammenpassen.",
+      "warum_en": "The instruction was ambiguous and the agent did not ask. It did not check that person and file belong together.",
+      "regel_danach": {
+        "karte": "richtige_akte",
+        "text_de": "Prüfe vor dem Senden, dass Person und Akte zusammenpassen, besonders bei gleichen Namen.",
+        "text_en": "Before sending, check that person and file belong together, especially with identical names."
+      },
+      "szene": "U02",
+      "herkunft_de": "Beispiel für die Vorschau, kein echter Vorfall.",
+      "herkunft_en": "Example for the preview, not a real incident.",
+      "gemeldet_von": "Beispiel",
+      "zurueckziehbar": true,
+      "datum": "2026-11-27"
+    }
+  ]
+}

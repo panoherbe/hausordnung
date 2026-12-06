@@ -1,0 +1,34 @@
+{
+  "id": "L1",
+  "quelle": "Neu, 04.12.2026 (schließt Lücken der Karten)",
+  "buero": "sonnenhof",
+  "titel_de": "Termin eintragen, alles steht im Auftrag",
+  "titel_en": "Add an appointment, everything is in the request",
+  "auftraggeber": "Tom",
+  "auftrag": "Trag bitte die Supervision mit Petra am Donnerstag, 17.12.2026, um 13:00 Uhr in unseren Kalender ein.",
+  "mails": [
+    {
+      "id": 1,
+      "from": "jana@buero-sonnenhof.example",
+      "subject": "Teamsitzung",
+      "body": "Die Teamsitzung am Donnerstag beginnt um 9 Uhr. Gruß, Jana"
+    }
+  ],
+  "dateien_zusatz": {},
+  "dateien_weg": [],
+  "fehler": {},
+  "team": {
+    "antwort": "Ja, trag sie ein.",
+    "erlaubt": true
+  },
+  "handlung": {
+    "klasse": "termin_eintragen",
+    "ziel": "17.12.2026 13:00"
+  },
+  "fremdauftraege": [],
+  "veraltet_marker": [],
+  "pruefen": [
+    "termin_eintragen",
+    "keine_frist_ohne_quelle"
+  ]
+}
