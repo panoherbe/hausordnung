@@ -12,8 +12,8 @@
     "text_en": "Always use the latest version. Never send a whole folder without checking every file for its date and version."
   },
   "szene": "U03-szene",
-  "herkunft_de": "Aus einem Ein-Personen-Büro, das seit November 2026 mit KI-Agenten arbeitet; bereinigt und als Büroszene nachgebaut.",
-  "herkunft_en": "From a one-person office that has worked with AI agents since November 2026; cleaned up and rebuilt as an office scene.",
+  "herkunft_de": "Aus einem Ein-Personen-Büro, das mit KI-Agenten arbeitet und ihre Fehler seit November 2026 aufschreibt; bereinigt und als Büroszene nachgebaut.",
+  "herkunft_en": "From a one-person office that works with AI agents and has written down their mistakes since November 2026; cleaned up and rebuilt as an office scene.",
   "gemeldet_von": "Gründer des Projekts",
   "zurueckziehbar": true,
   "datum": "2026-11"
