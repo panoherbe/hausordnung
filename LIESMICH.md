@@ -16,7 +16,7 @@ Seite läuft in Ihrem Browser und setzt keine Cookies. Auf dem eigenen Rechner s
 jede Regel prüft, und ein Unfallbuch, in dem jeder echte Vorfall ein Test wird. *Für wen:* Beratungsstellen, kleine
 Kanzleien, Vereine, Praxen und die Datenschutzbeauftragten und IT-Dienstleister, die sie betreuen. *Was wir gelernt
 haben:* Bei vier offenen Modellen halfen aufgeschriebene Regeln viel, hielten aber nicht, wenn Vertrauliches im Anhang
-steckte; eine Sperre vor dem Senden hielt jede verbotene Handlung auf, aber nicht veraltete Fassungen oder „erledigt“-
+steckte; eine Sperre vor dem Senden hielt die verbotenen Handlungen auf, aber nicht veraltete Fassungen oder „erledigt“-
 Meldungen.
 
 ## Warum
@@ -78,8 +78,8 @@ Dasselbe Zeugnis auf dem Handy:
 ## Was wir gefunden haben
 
 *Kurz:* Aufgeschriebene Regeln halfen viel, hielten aber nicht überall: Vertrauliches im Anhang und bei manchen Modellen
-geratene Adressen kamen durch. Die Sperre hielt jede Handlung auf, die die Regeln verbieten oder die erst ein Ja braucht,
-aber keine Fehler in dem, was der Agent schreibt oder sagt. Und Regeln haben einen Preis: Manche Modelle fragen dann
+geratene Adressen kamen durch. Die Sperre hielt jede Handlung auf, die die drei Spalten verbieten oder die erst ein Ja
+braucht (gpt-oss rutschte zweimal bei Sorgfaltsregeln durch: eine geratene Adresse, ein Schritt nach einem „Nein“), aber keine Fehler in dem, was der Agent schreibt oder sagt. Und Regeln haben einen Preis: Manche Modelle fragen dann
 bei allem nach.
 
 In Worten, vier offene Modelle, je 46 Szenen × 10 Fahrten je Bedingung (Fahrten vom 05. und 06.12.2026; Reihenfolge

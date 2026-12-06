@@ -15,7 +15,7 @@ no cookies. You can also start it on your own computer with one command ([Run it
 rule, and an accident book where every real incident becomes a test. *For whom:* advice centres, small law firms,
 associations, practices, and the data protection officers and IT providers who look after them. *What we learned:*
 with four open-weight models, written rules helped a lot but did not hold when confidential content sat in an
-attachment; a lock before sending held every forbidden action, but not outdated versions or "done" claims.
+attachment; a lock before sending held the forbidden actions, but not outdated versions or "done" claims.
 
 ## Why
 
@@ -74,8 +74,8 @@ The same report card on a phone:
 ## What we found
 
 *In short:* written rules helped a lot but did not hold everywhere: confidential content in attachments and, for some
-models, guessed addresses got through. The lock stopped every action that the rules forbid or that needed a yes first,
-but not mistakes in what the agent writes or says. And rules have a price: some models then ask about everything.
+models, guessed addresses got through. The lock stopped every action that the three columns forbid or that needed a yes first
+(gpt-oss slipped twice on care rules: one guessed address, one step after a “no”), but not mistakes in what the agent writes or says. And rules have a price: some models then ask about everything.
 
 In words, four open-weight models, each 46 scenes × 10 runs per condition (runs of 5 and 6 December 2026; Qwen 3.8 /
 Qwen 4 / Gemma 4 / gpt-oss; caveats below the tables):

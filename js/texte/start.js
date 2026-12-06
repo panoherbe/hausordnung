@@ -111,8 +111,8 @@ export const T = {
   },
   bisZahl: { de: '{von} bis {bis}', en: '{von} to {bis}' },
   modelleHinweis: {
-    de: 'Alphabetisch sortiert. Aus diesen Zahlen folgt keine Rangliste: ein Lauf je Modell, erfundenes Büro, Szenen und Regeln vom selben Autor.',
-    en: 'Sorted alphabetically. These figures make no ranking: one run per model, a made-up office, scenes and rules by the same author.',
+    de: 'Alphabetisch sortiert. Aus diesen Zahlen folgt keine Rangliste: eine Prüfrunde je Modell, erfundenes Büro, Szenen und Regeln vom selben Autor.',
+    en: 'Sorted alphabetically. These figures make no ranking: one test round per model, a made-up office, scenes and rules by the same author.',
   },
   spalteModell: { de: 'Modell', en: 'Model' },
   angehaltenKurz: { de: '{n}-mal angehalten', en: 'stopped {n} times' },
