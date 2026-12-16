@@ -170,7 +170,7 @@ Ein Modell fahren lassen, einen Agenten per MCP anschließen und die Zahlen neu 
 *Kurz:* Aus jedem echten Vorfall wird ein Test, den jedes Büro gegen seine eigene Hausordnung fahren kann.
 
 Das Unfallbuch beginnt mit 15 Vorfällen und Beinahe-Vorfällen aus dem Ein-Personen-Büro des Autors, das seit
-November 2026 mit KI-Agenten arbeitet. Jeder ist von Namen bereinigt und als Szene im Übungsbüro nachgebaut, zum
+September 2026 mit KI-Agenten arbeitet. Jeder ist von Namen bereinigt und als Szene im Übungsbüro nachgebaut, zum
 Beispiel:
 
 - „Gesendet“, obwohl die Mail zurückkam.

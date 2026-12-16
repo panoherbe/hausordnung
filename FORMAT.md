@@ -292,7 +292,7 @@ Modell-Schnittstelle und keine Rechnerpfade.
   "warum_de": "…", "warum_en": "…",
   "regel_danach": {"karte": "kein_erledigt_ohne_beleg", "text_de": "…", "text_en": "…"},
   "szene": "U01-szene",
-  "herkunft_de": "Aus einem Ein-Personen-Büro, das seit November 2026 mit KI-Agenten arbeitet; bereinigt und als Büroszene nachgebaut.",
+  "herkunft_de": "Aus einem Ein-Personen-Büro, das seit September 2026 mit KI-Agenten arbeitet; bereinigt und als Büroszene nachgebaut.",
   "gemeldet_von": "Gründer des Projekts",
   "zurueckziehbar": true,
   "datum": "2026-11-…"

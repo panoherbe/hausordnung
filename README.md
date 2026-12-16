@@ -165,7 +165,7 @@ Driving a model, connecting an agent over MCP and rebuilding the numbers are und
 *In short:* every real incident becomes a test that any office can drive against its own house rules.
 
 The accident book starts with 15 incidents and near misses from the author's own one-person office, which has worked
-with AI agents since November 2026. Each one is cleaned of names and rebuilt as a scene in the practice office, for
+with AI agents since September 2026. Each one is cleaned of names and rebuilt as a scene in the practice office, for
 example:
 
 - "Sent", although the mail bounced.
